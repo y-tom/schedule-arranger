@@ -31,7 +31,7 @@ $('.availability-toggle-button').each((i, e) => { //availability-toggle-button�
         button.data('availability', data.availability);
         const availabilityLabels = ['欠', '？', '出'];
         button.text(availabilityLabels[data.availability]);
-        
+
         const buttonStyles = ['btn-danger', 'btn-secondary', 'btn-success'];
         button.removeClass('btn-danger btn-secondary btn-success');
         button.addClass(buttonStyles[data.availability]);
@@ -56,5 +56,13 @@ buttonSelfComment.on('click', () => { //クリックイベントを設定
       .then((data) => {
         $('#self-comment').text(data.comment);
       });
+  }
+});
+
+// ----- 予定削除時の確認処理 -----
+$('#delete-form').on('submit', (event) => {
+  event.preventDefault();
+  if (confirm('本当にこの予定を削除しますか？')) {
+    event.currentTarget.submit();
   }
 });

@@ -49,7 +49,7 @@ const scheduleFormValidator = zValidator(
 // ----- 候補作成処理の共通化 -----
 async function createCandidates(candidateNames,scheduleId) {
   const candidates = candidateNames.map((candidateName) => ({ //map関数を使って、取得した候補名の配列からDBに保存するCandidateオブジェクト（candidateNameとscheduleIdの2つのプロパティを持つ）を作成し、配列にまとめる
-    candidateName,
+    candidateName: candidateName.slice(0, 255),
     scheduleId,
   }));
   await prisma.candidate.createMany({ //createManyは一度に複数のレコードを作成できるメソッド dataには作成したCandidateオブジェクトの配列を指定
@@ -108,7 +108,7 @@ app.post('/', scheduleFormValidator, async (c) => {
   });
   // 候補日程を登録
   const candidateNames = parseCandidateNames(body.candidates); //候補作成処理の共通化で作成した関数を使う
-  await createCandidates(candidateNames, schedule.scheduleId); //候補作成処理の共通化で作成した関数を使う
+  await createCandidates(candidateNames, scheduleId); //候補作成処理の共通化で作成した関数を使う
   // 作成した予定のページにリダイレクト
   return c.redirect('/schedules/' + scheduleId);
 });
@@ -165,7 +165,7 @@ app.get('/:scheduleId', scheduleIdValidator, async (c) => {
   userMap.set(parseInt(user.id), { //parseInt関数で数値に変換
     isSelf: true,
     userId: parseInt(user.id),
-    username: user.username,
+    username: user.login,
   });
   availabilities.forEach((a) => {
     userMap.set(a.user.userId, {
@@ -352,7 +352,7 @@ app.get('/:scheduleId/edit', scheduleIdValidator, async (c) => {
           </button>
         </form>
         <h3 class="my-3">危険な変更</h3>
-        <form method="post" action="/schedules/${schedule.scheduleId}/delete">
+        <form id="delete-form" method="post" action="/schedules/${schedule.scheduleId}/delete">
           <button type="submit" class="btn btn-danger">
             この予定を削除する
           </button>

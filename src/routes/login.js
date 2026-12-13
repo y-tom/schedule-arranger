@@ -12,7 +12,7 @@ const app = new Hono();
 app.get('/', (c) => {
   const from = c.req.query('from'); //ログインページ表示時にどこからログインしようとしたかを10分間Cookieに保存
   if (from) {
-    setCookie(c, 'loginFrom', from, { maxAge: 1000 * 60 * 10 });
+    setCookie(c, 'loginFrom', from, { maxAge: 60 * 10 });
   }
   return c.html( //ログインページを表示
     layout( //layout.jsで作成したlayout関数にtitle（'Login'）とbody（html`~`）を渡してHTMLを描画。少ない記述量で HTML を書ける。
