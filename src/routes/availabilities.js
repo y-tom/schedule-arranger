@@ -88,7 +88,7 @@ app.post(
         errors: [{ msg: 'データベース エラー。' }],
       }, 500);
     }
-    return c.json({ status: 'OK', comment });
+    return c.json({ status: 'OK', availability });
   },
 );
 

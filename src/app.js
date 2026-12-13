@@ -91,7 +91,8 @@ app.get('/auth/github', async (c) => {
   });
   const loginFrom = getCookie(c, 'loginFrom'); //認証処理完了後、元々入ろうとしていた、Cookieに保存された値のURLページへリダイレクト
   // オープンリダイレクタ脆弱性対策。Cookie の値はユーザが自由に編集できるため、自由に入力ができる部分に脆弱性が生まれがち
-  if (loginFrom && loginFrom.startsWith('/')) { //?from= 以下の文字列が/から始まるURLでのみ（内部ページのみ）リダイレクトを実施。偽の外部サイトにリダイレクトさせ信用あるページであるように見せるような脆弱性を防止
+  if (loginFrom && /^\/(?!\/)[\w\-./?=&%+#:]*$/.test(loginFrom))  {
+    deleteCookie(c, 'loginFrom');
     return c.redirect(loginFrom);
   } else {
     return c.redirect('/');
